@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import type React from "react"
 import { useEffect, useState, useRef } from "react"
@@ -78,6 +78,8 @@ interface BtnProps {
 	icon?: React.ReactNode
 	className?: string
 	style?: React.CSSProperties
+	visualClassName?: string
+	visualStyle?: React.CSSProperties
 	active: boolean
 	onPress: (id: GamepadButtonId, down: boolean) => void
 	interactive: boolean
@@ -88,6 +90,8 @@ function Btn({
 	label = "",
 	className = "",
 	style,
+	visualClassName,
+	visualStyle,
 	icon,
 	active,
 	onPress,
@@ -111,6 +115,8 @@ function Btn({
 			}
 		: {}
 
+	const hasVisualLayer = Boolean(visualClassName || visualStyle)
+
 	return (
 		<button
 			type="button"
@@ -120,9 +126,8 @@ function Btn({
 			className={`
 				select-none touch-none flex items-center justify-center
 				font-semibold leading-none
-				border
-				transition-transform duration-100
-				${active ? "scale-90 brightness-95" : "hover:brightness-110"}
+				${hasVisualLayer ? "border-0 bg-transparent" : "border transition-transform duration-100"}
+				${!hasVisualLayer && (active ? "scale-90 brightness-95" : "hover:brightness-110")}
 				${
 					interactive
 						? "cursor-pointer pointer-events-auto"
@@ -133,8 +138,25 @@ function Btn({
 			style={style}
 			{...handlers}
 		>
-			{icon && <div className="flex items-center justify-center">{icon}</div>}
-			{label}
+			{hasVisualLayer && (
+				<span
+					aria-hidden="true"
+					className={`absolute inset-0 pointer-events-none border transition-transform duration-100 ${
+						active ? "scale-90 brightness-95" : "hover:brightness-110"
+					} ${visualClassName ?? ""}`}
+					style={visualStyle}
+				/>
+			)}
+			<span
+				className={
+					hasVisualLayer
+						? "relative z-10 flex items-center justify-center"
+						: "contents"
+				}
+			>
+				{icon && <div className="flex items-center justify-center">{icon}</div>}
+				{label}
+			</span>
 		</button>
 	)
 }
@@ -160,6 +182,9 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 				top: 0,
 				left: "50%",
 				transform: "translateX(-50%)",
+				borderRadius: "6px 6px 3px 3px",
+			},
+			visualStyle: {
 				borderRadius: "10px 10px 4px 4px",
 			},
 		},
@@ -172,6 +197,9 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 				bottom: 0,
 				left: "50%",
 				transform: "translateX(-50%)",
+				borderRadius: "3px 3px 6px 6px",
+			},
+			visualStyle: {
 				borderRadius: "4px 4px 10px 10px",
 			},
 		},
@@ -184,6 +212,9 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 				left: 0,
 				top: "50%",
 				transform: "translateY(-50%)",
+				borderRadius: "6px 3px 3px 6px",
+			},
+			visualStyle: {
 				borderRadius: "10px 4px 4px 10px",
 			},
 		},
@@ -196,6 +227,9 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 				right: 0,
 				top: "50%",
 				transform: "translateY(-50%)",
+				borderRadius: "3px 6px 6px 3px",
+			},
+			visualStyle: {
 				borderRadius: "4px 10px 10px 4px",
 			},
 		},
@@ -226,7 +260,7 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 				}}
 			/>
 
-			{directions.map(({ id, icon, style }) => (
+			{directions.map(({ id, icon, style, visualStyle }) => (
 				<Btn
 					key={id}
 					id={id}
@@ -237,13 +271,15 @@ function DPad({ size, active, onPress, interactive }: DPadProps) {
 					className={`
 						absolute
 						text-[0.7em]
-						${
-							active.has(id)
-								? "bg-(--os-pink) border-(--os-pink) text-(--os-pink-fg)"
-								: "bg-(--os-btn) border-(--os-divider) text-(--os-text)"
-						}
+						${active.has(id) ? "text-(--os-pink-fg)" : "text-(--os-text)"}
 					`}
 					style={style}
+					visualClassName={
+						active.has(id)
+							? "bg-(--os-pink) border-(--os-pink)"
+							: "bg-(--os-btn) border-(--os-divider)"
+					}
+					visualStyle={visualStyle}
 				/>
 			))}
 		</div>
@@ -255,7 +291,7 @@ interface StickProps {
 	size: number
 	active: Set<GamepadButtonId>
 	onPress: (id: GamepadButtonId, down: boolean) => void
-	/** Fires continuously as the stick moves; ax/ay are normalised -1â€¦+1 */
+	/** Fires continuously as the stick moves; ax/ay are normalised -1…+1 */
 	onAxisChange?: (axis: "ls" | "rs", ax: number, ay: number) => void
 	interactive: boolean
 }
@@ -791,9 +827,14 @@ export function GamepadOverlay({
 						<Btn
 							id="select"
 							label={t("gamepad", "select")}
-							className={`px-3 py-1 text-[10px] sm:text-xs uppercase font-bold tracking-wider rounded-full whitespace-nowrap ${
+							className={`relative px-3 py-1 text-[10px] sm:text-xs uppercase font-bold tracking-wider rounded-lg whitespace-nowrap ${
 								activeButtons.has("select")
-									? "bg-(--os-pink) border-(--os-pink) text-(--os-pink-fg)"
+									? "text-(--os-pink-fg)"
+									: "text-(--os-text)"
+							}`}
+							visualClassName={`rounded-full ${
+								activeButtons.has("select")
+									? "bg-(--os-pink) border-(--os-pink)"
 									: SHOULDER_BASE
 							}`}
 							style={{
@@ -808,9 +849,14 @@ export function GamepadOverlay({
 						<Btn
 							id="start"
 							label={t("gamepad", "start")}
-							className={`px-3 py-1 text-[10px] sm:text-xs uppercase font-bold tracking-wider rounded-full whitespace-nowrap ${
+							className={`relative px-3 py-1 text-[10px] sm:text-xs uppercase font-bold tracking-wider rounded-lg whitespace-nowrap ${
 								activeButtons.has("start")
-									? "bg-(--os-pink) border-(--os-pink) text-(--os-pink-fg)"
+									? "text-(--os-pink-fg)"
+									: "text-(--os-text)"
+							}`}
+							visualClassName={`rounded-full ${
+								activeButtons.has("start")
+									? "bg-(--os-pink) border-(--os-pink)"
 									: SHOULDER_BASE
 							}`}
 							style={{

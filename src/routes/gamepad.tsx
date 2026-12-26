@@ -136,7 +136,7 @@ function GamepadPage() {
 		}
 	}
 
-	// Digital button press / release â€” sent over the ordered data-channel
+	// Digital button press / release — sent over the ordered data-channel
 	const handleButtonChange = (id: GamepadButtonId, pressed: boolean) => {
 		setActiveButtons((prev) => {
 			const next = new Set(prev)
@@ -147,7 +147,7 @@ function GamepadPage() {
 		send({ type: "gamepad", button: id, press: pressed })
 	}
 
-	// Analog stick axis update â€” sent over the unordered data-channel (high-frequency motion).
+	// Analog stick axis update — sent over the unordered data-channel (high-frequency motion).
 	// The ConnectionProvider.send() automatically routes "gamepad-axis" type through
 	// unordered because we extend the isUnordered check below via the custom type.
 	const handleAxisChange = (axis: "ls" | "rs", ax: number, ay: number) => {
@@ -157,7 +157,7 @@ function GamepadPage() {
 	}
 
 	return (
-		// Full-width horizontal layout â€” gamepad is always used landscape
+		// Full-width horizontal layout — gamepad is always used landscape
 		<div
 			ref={containerRef}
 			className="flex h-full min-h-0 w-full bg-(--os-bg) overflow-hidden relative"

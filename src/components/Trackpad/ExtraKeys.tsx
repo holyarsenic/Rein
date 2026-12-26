@@ -242,7 +242,12 @@ export const ExtraKeys: React.FC<ExtraKeysProps> = ({
 			</button>
 		)
 	}
-	const verticalGroupLabels = ["Media", "Keys", "Navigation", "Function"]
+	const verticalGroupLabels = [
+		t("extraKeys", "groupMedia"),
+		t("extraKeys", "groupKeys"),
+		t("extraKeys", "groupNavigation"),
+		t("extraKeys", "groupFunction"),
+	]
 	if (orientation === "vertical") {
 		return (
 			<div className="flex flex-col gap-3.5 w-full">

@@ -464,10 +464,10 @@ function TrackpadPage() {
 
 					{/* Mobile-only: ExtraKeys below the control bar */}
 					<div
-						className={`lg:hidden shrink-0 overflow-hidden transition-all duration-300 ${
+						className={`lg:hidden shrink-0 transition-all duration-300 ${
 							!extraKeysVisible || keyboardOpen
-								? "max-h-0 opacity-0 pointer-events-none"
-								: "max-h-[50vh] opacity-100"
+								? "max-h-0 opacity-0 pointer-events-none overflow-hidden"
+								: "max-h-[50vh] opacity-100 overflow-y-auto"
 						}`}
 					>
 						<ExtraKeys

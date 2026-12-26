@@ -154,7 +154,7 @@ export const ControlBar: React.FC<ControlBarProps> = ({
 	return (
 		<div className="flex flex-col gap-1.5 w-full">
 			<span className="text-[10px] font-semibold uppercase tracking-wider text-(--os-muted) px-0.5">
-				Controls
+				{t("controlBar", "controls")}
 			</span>
 			<div className="grid grid-cols-3 gap-1.5 w-full">
 				{/* Row 1 */}

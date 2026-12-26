@@ -126,7 +126,7 @@ function SettingsPage() {
 	}, [])
 
 	return (
-		<div className="h-full w-full overflow-y-auto md:overflow-hidden px-3 py-4 sm:px-6 sm:py-6">
+		<div className="h-full w-full overflow-y-auto rein-scroll-hidden px-3 py-4 sm:px-6 sm:py-6">
 			<div className="mx-auto max-w-5xl w-full rounded-3xl bg-(--os-surface) p-5 sm:p-6 pb-safe md:max-h-full md:flex md:flex-col">
 				<div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_19.5rem] gap-6 items-start md:flex-1 md:min-h-0">
 					{/* Left Column: Settings Form */}

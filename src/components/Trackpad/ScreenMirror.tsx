@@ -239,7 +239,7 @@ export const ScreenMirror = ({
 					handleInteraction()
 				}
 			}}
-			className="absolute inset-0 flex items-center justify-center bg-(--os-surface) overflow-hidden select-none touch-none focus:outline-none focus:ring-2 focus:ring-(--os-pink)"
+			className="absolute inset-0 flex items-center justify-center bg-(--os-surface) overflow-hidden select-none touch-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-(--os-pink)"
 		>
 			{/* biome-ignore lint/a11y/useMediaCaption: screen mirror stream does not contain timed text track */}
 			<video

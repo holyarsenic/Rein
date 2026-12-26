@@ -57,7 +57,7 @@ export function useGamepadLayout(): [
 	(l: GamepadButtonLayout) => void,
 ] {
 	// Always initialise with the defaults so server and client produce identical
-	// HTML on first render â€” prevents hydration mismatch.
+	// HTML on first render — prevents hydration mismatch.
 	const [layout, setLayoutState] = useState<GamepadButtonLayout>(() =>
 		structuredClone(DEFAULT_GAMEPAD_LAYOUT),
 	)
@@ -168,7 +168,7 @@ export function GamepadLayoutSettings() {
 					</span>
 					<div className="flex items-center gap-2">
 						<span className="font-mono text-xs font-bold text-(--os-pink)">
-							{current.scale.toFixed(2)}Ã—
+							{current.scale.toFixed(2)}×
 						</span>
 						<button
 							type="button"
@@ -239,7 +239,7 @@ export function GamepadLayoutSettings() {
 						<span className="label-text text-xs font-semibold text-(--os-text)">
 							{t("gamepad", "yPosition")}
 						</span>
-						<span className="font-mono text-xs font-bold text-[#F6AD7B]">
+						<span className="font-mono text-xs font-bold text-(--os-text)">
 							{current.y.toFixed(1)}%
 						</span>
 					</label>
@@ -253,7 +253,7 @@ export function GamepadLayoutSettings() {
 						style={
 							{
 								"--range-pct": `${current.y}%`,
-								"--range-color": "#F6AD7B",
+								"--range-color": "var(--os-orange)",
 							} as React.CSSProperties
 						}
 						onChange={(e) =>

@@ -64,7 +64,7 @@ export function ServerTab({ ip, setIp, authToken }: ServerTabProps) {
 		streamQuality !== loadedStreamQuality ||
 		framerate !== loadedFramerate ||
 		uploadDir !== loadedUploadDir ||
-		frontendPort.trim() !== loadedPort
+		(frontendPort.trim() !== "" && frontendPort.trim() !== loadedPort)
 
 	useEffect(() => {
 		if (typeof window !== "undefined") {
@@ -152,7 +152,7 @@ export function ServerTab({ ip, setIp, authToken }: ServerTabProps) {
 					setLoadedFramerate(framerate)
 					setLoadedUploadDir(uploadDir)
 					setFrontendPort(trimmedPort)
-					setLoadedPort(trimmedPort)
+					if (trimmedPort !== "") setLoadedPort(trimmedPort)
 					setJustSaved(true)
 					if (savedTimerRef.current) clearTimeout(savedTimerRef.current)
 					savedTimerRef.current = setTimeout(() => setJustSaved(false), 1800)
@@ -343,7 +343,7 @@ export function ServerTab({ ip, setIp, authToken }: ServerTabProps) {
 				className={`inline-flex items-center justify-center gap-2 h-11 px-4 w-full rounded-2xl border-0 font-semibold text-sm transition-all duration-150 ${
 					serverConfigSaving
 						? "bg-(--os-surface-2) text-(--os-text) cursor-wait"
-						: justSaved
+						: justSaved && !serverConfigChanged
 							? "bg-success text-success-content cursor-default"
 							: serverConfigChanged
 								? "bg-(--os-pink) text-(--os-pink-fg) hover:brightness-105 active:scale-98 cursor-pointer"
@@ -357,10 +357,10 @@ export function ServerTab({ ip, setIp, authToken }: ServerTabProps) {
 						<span className="loading loading-spinner loading-sm" />
 						{t("serverTab", "saving")}
 					</>
-				) : justSaved ? (
+				) : justSaved && !serverConfigChanged ? (
 					<>
 						<Check className="size-4" />
-						Saved
+						{t("serverTab", "saved")}
 					</>
 				) : (
 					t("serverTab", "saveConfig")
